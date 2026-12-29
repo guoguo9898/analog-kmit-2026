@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>模拟电子技术专业英语词汇考察</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      background: #f5f7fb;
+      color: #1f2937;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Microsoft YaHei", sans-serif;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 640px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      padding: 24px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .btn-clear {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #dc2626;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-clear:hover:not(:disabled) {
+      background: #fee2e2;
+      border-color: #fca5a5;
+    }
+
+    .btn-clear:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #eef2f7;
+    }
+
+    .switch-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+
+    .switch-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .switch-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .stage {
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 10px 24px;
+      gap: 18px;
+    }
+
+    .badge-slot {
+      min-height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wrong-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #b91c1c;
+      background: #fee2e2;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .en-word {
+      font-size: clamp(26px, 5vw, 36px);
+      font-weight: 700;
+      line-height: 1.35;
+      color: #0f172a;
+      word-break: break-word;
+    }
+
+    .en-word.empty {
+      font-size: 20px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .zh-box {
+      min-height: 56px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      font-size: 20px;
+      font-weight: 500;
+      color: #94a3b8;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .zh-box.revealed {
+      background: #eff6ff;
+      border-style: solid;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr 1fr;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .mark-row {
+      margin-top: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      color: #1f2937;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 12px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      border-color: #2563eb;
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+    }
+
+    .btn-wrong {
+      border-color: #f59e0b;
+      background: #fffbeb;
+      color: #b45309;
+    }
+
+    .btn-wrong:hover:not(:disabled) {
+      background: #fef3c7;
+      border-color: #d97706;
+    }
+
+    .btn-mastered {
+      border-color: #10b981;
+      background: #ecfdf5;
+      color: #047857;
+    }
+
+    .btn-mastered:hover:not(:disabled) {
+      background: #d1fae5;
+      border-color: #059669;
+    }
+
+    .hint {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 18px 14px;
+      }
+
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .switch-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .actions {
+        grid-template-columns: 1fr 1.4fr 1fr;
+        gap: 8px;
+      }
+
+      .btn {
+        padding: 12px 8px;
+        font-size: 14px;
+      }
+
+      .hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="top-bar">
+      <h1 class="title">模电专业英语词汇考察</h1>
+      <button id="btnClearWrong" class="btn-clear" type="button">清空错题库</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="switch-group" role="group" aria-label="词库切换">
+        <button id="btnScopeAll" class="switch-btn active" type="button">全部词汇</button>
+        <button id="btnScopeWrong" class="switch-btn" type="button">错题库 (0)</button>
+      </div>
+
+      <div class="switch-group" role="group" aria-label="模式切换">
+        <button id="btnSequential" class="switch-btn active" type="button">顺序模式</button>
+        <button id="btnRandom" class="switch-btn" type="button">随机模式</button>
+      </div>
+    </div>
+
+    <section class="stage">
+      <div class="badge-slot">
+        <span id="wrongBadge" class="wrong-badge" hidden>已在错题库</span>
+      </div>
+      <div id="enWord" class="en-word"></div>
+      <div id="zhBox" class="zh-box">点击下方按钮查看中文</div>
+    </section>
+
+    <div class="actions">
+      <button id="btnPrev" class="btn" type="button">上一个</button>
+      <button id="btnToggle" class="btn btn-primary" type="button">显示中文</button>
+      <button id="btnNext" class="btn" type="button">下一个</button>
+    </div>
+
+    <div class="mark-row">
+      <button id="btnMark" class="btn btn-wrong" type="button">未掌握（加入错题库）</button>
+    </div>
+
+    <p class="hint">快捷键：空格 显示/隐藏中文 · ← 上一个 · → / 回车 下一个 · W 加入/移出错题库</p>
+  </main>
+
+  <script>
+    const WORDS = [
+      ["analog signal", "模拟信号"],
+      ["digital signal", "数字信号"],
+      ["amplitude", "幅值（振幅）"],
+      ["frequency", "频率"],
+      ["period", "周期"],
+      ["phase", "相位"],
+      ["angular frequency", "角频率"],
+      ["sinusoidal signal", "正弦信号"],
+      ["square wave", "方波"],
+      ["triangular wave", "三角波"],
+      ["peak value", "峰值"],
+      ["peak-to-peak value", "峰峰值"],
+      ["root-mean-square (RMS) value", "有效值（均方根值）"],
+      ["average value", "平均值"],
+      ["direct current (DC)", "直流电"],
+      ["alternating current (AC)", "交流电"],
+      ["signal source", "信号源"],
+      ["power supply", "电源"],
+      ["noise", "噪声"],
+      ["oscilloscope", "示波器"],
+      ["multimeter", "万用表"],
+      ["semiconductor", "半导体"],
+      ["intrinsic semiconductor", "本征半导体"],
+      ["electron", "电子"],
+      ["hole", "空穴"],
+      ["PN junction", "PN结"],
+      ["diffusion", "扩散"],
+      ["drift", "漂移"],
+      ["diode", "二极管"],
+      ["anode", "阳极"],
+      ["cathode", "阴极"],
+      ["forward voltage", "正向电压"],
+      ["reverse breakdown", "反向击穿"],
+      ["reverse leakage current", "反向漏电流"],
+      ["junction capacitance", "结电容"],
+      ["rectifier", "整流器（整流电路）"],
+      ["half-wave rectifier", "半波整流电路"],
+      ["full-wave rectifier", "全波整流电路"],
+      ["bridge rectifier", "桥式整流电路"],
+      ["bipolar junction transistor (BJT)", "双极型晶体管（晶体三极管）"],
+      ["NPN transistor", "NPN型晶体管"],
+      ["PNP transistor", "PNP型晶体管"],
+      ["base", "基极"],
+      ["emitter", "发射极"],
+      ["collector", "集电极"],
+      ["base current", "基极电流"],
+      ["collector current", "集电极电流"],
+      ["emitter current", "发射极电流"],
+      ["current gain", "电流增益（电流放大倍数）"],
+      ["cutoff region", "截止区"],
+      ["active region", "放大区（有源区）"],
+      ["saturation region", "饱和区"],
+      ["field-effect transistor (FET)", "场效应晶体管"],
+      ["junction field-effect transistor (JFET)", "结型场效应晶体管"],
+      ["metal-oxide-semiconductor field-effect transistor (MOSFET)", "金属氧化物半导体场效应晶体管"],
+      ["gate", "栅极"],
+      ["source", "源极"],
+      ["drain", "漏极"],
+      ["gate-source voltage", "栅源电压"],
+      ["drain current", "漏极电流"],
+      ["threshold voltage", "阈值电压（开启电压）"],
+      ["transconductance", "跨导"],
+      ["input characteristic", "输入特性"],
+      ["output characteristic", "输出特性"],
+      ["amplifier", "放大器"],
+      ["voltage gain", "电压增益（电压放大倍数）"],
+      ["input resistance", "输入电阻"],
+      ["output resistance", "输出电阻"],
+      ["quiescent operating point (Q-point)", "静态工作点"],
+      ["DC analysis", "直流分析"],
+      ["AC analysis", "交流分析"],
+      ["small-signal model", "小信号模型"],
+      ["equivalent circuit", "等效电路"],
+      ["common-emitter amplifier", "共发射极放大电路"],
+      ["common-collector amplifier", "共集电极放大电路"],
+      ["common-base amplifier", "共基极放大电路"],
+      ["emitter follower", "射极跟随器"],
+      ["coupling capacitor", "耦合电容"],
+      ["bypass capacitor", "旁路电容"],
+      ["DC component", "直流分量"],
+      ["AC component", "交流分量"],
+      ["distortion", "失真"],
+      ["cutoff distortion", "截止失真"],
+      ["saturation distortion", "饱和失真"],
+      ["multistage amplifier", "多级放大电路"],
+      ["RC coupling", "阻容耦合"],
+      ["direct coupling", "直接耦合"],
+      ["differential amplifier", "差分放大电路"],
+      ["differential-mode signal", "差模信号"],
+      ["common-mode signal", "共模信号"],
+      ["differential-mode gain", "差模增益"],
+      ["common-mode gain", "共模增益"],
+      ["common-mode rejection ratio (CMRR)", "共模抑制比"],
+      ["current source", "电流源"],
+      ["current mirror", "电流镜"],
+      ["active load", "有源负载"],
+      ["zero drift", "零点漂移"],
+      ["temperature drift", "温度漂移"],
+      ["operational amplifier (op amp)", "运算放大器"],
+      ["integrated circuit (IC)", "集成电路"],
+      ["slew rate", "压摆率（转换速率）"],
+      ["frequency response", "频率响应"],
+      ["amplitude-frequency response", "幅频响应"],
+      ["phase-frequency response", "相频响应"],
+      ["bandwidth", "带宽"],
+      ["Bode plot", "波特图"],
+      ["gain-bandwidth product (GBW)", "增益带宽积"],
+      ["parasitic capacitance", "寄生电容"],
+      ["negative feedback", "负反馈"],
+      ["positive feedback", "正反馈"],
+      ["loop gain", "环路增益"],
+      ["open-loop gain", "开环增益"],
+      ["closed-loop gain", "闭环增益"],
+      ["virtual short", "虚短"],
+      ["virtual ground", "虚地"],
+      ["inverting amplifier", "反相放大电路"],
+      ["non-inverting amplifier", "同相放大电路"],
+      ["voltage follower", "电压跟随器"],
+      ["integrator", "积分运算电路"],
+      ["differentiator", "微分运算电路"],
+      ["voltage comparator", "电压比较器"],
+      ["low-pass filter", "低通滤波器"],
+      ["high-pass filter", "高通滤波器"],
+      ["band-pass filter", "带通滤波器"],
+      ["band-stop filter", "带阻滤波器"],
+      ["cutoff frequency", "截止频率"],
+      ["oscillator", "振荡器"],
+      ["oscillation frequency", "振荡频率"],
+      ["crystal oscillator", "晶体振荡器"],
+      ["square-wave generator", "方波发生器"],
+      ["triangular-wave generator", "三角波发生器"],
+      ["sawtooth wave", "锯齿波"],
+      ["duty cycle", "占空比"],
+      ["precision rectifier", "精密整流电路"],
+      ["output power", "输出功率"],
+      ["efficiency", "效率"],
+      ["heat sink", "散热器"],
+      ["regulated power supply", "稳压电源"],
+      ["linear regulator", "线性稳压器"],
+      ["ripple voltage", "纹波电压"],
+      ["filter capacitor", "滤波电容"],
+      ["three-terminal voltage regulator", "三端稳压器"],
+      ["short-circuit protection", "短路保护"],
+      ["resistor", "电阻器"],
+      ["resistance", "电阻"],
+      ["capacitor", "电容器"],
+      ["capacitance", "电容量"],
+      ["inductor", "电感器"],
+      ["inductance", "电感"],
+      ["voltage", "电压"],
+      ["current", "电流"],
+      ["impedance", "阻抗"],
+      ["ground", "接地（地）"],
+      ["open circuit", "开路"],
+      ["short circuit", "短路"],
+      ["Ohm's law", "欧姆定律"],
+      ["Kirchhoff's current law (KCL)", "基尔霍夫电流定律"],
+      ["Kirchhoff's voltage law (KVL)", "基尔霍夫电压定律"],
+      ["superposition theorem", "叠加定理"],
+      ["Thevenin's theorem", "戴维南定理"],
+      ["time constant", "时间常数"],
+      ["resonance", "谐振"],
+      ["inverter", "逆变器"],
+      ["DC-DC converter", "直流-直流变换器"],
+      ["pulse-width modulation (PWM)", "脉冲宽度调制（脉宽调制）"],
+      ["switching frequency", "开关频率"],
+      ["switching loss", "开关损耗"],
+      ["transfer function", "传递函数"],
+      ["stability", "稳定性"],
+      ["scaling operation", "比例运算"],
+      ["reference voltage", "参考电压"],
+      ["supply voltage", "电源电压"],
+      ["rail-to-rail", "轨到轨"],
+      ["ADC", "模数转换"],
+      ["DAC", "数模转换"],
+      ["quality factor", "品质因数"]
+    ];
+
+    const STORAGE_KEY = "modian_vocab_wrong_v1";
+
+    function loadWrongSet() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return new Set();
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return new Set();
+        return new Set(
+          parsed.filter((n) => Number.isInteger(n) && n >= 0 && n < WORDS.length)
+        );
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveWrongSet() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(wrongSet)));
+      } catch {
+        // 忽略受限浏览器环境下的存储异常
+      }
+    }
+
+    function buildShuffledOrder(baseList, avoidFirstIndex) {
+      const order = baseList.slice();
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      if (order.length > 1 && order[0] === avoidFirstIndex) {
+        const k = 1 + Math.floor(Math.random() * (order.length - 1));
+        [order[0], order[k]] = [order[k], order[0]];
+      }
+      return order;
+    }
+
+    let wrongSet = loadWrongSet();
+    let scope = "all";       // "all" | "wrong"
+    let mode = "sequential"; // "sequential" | "random"
+    let deck = [];
+    let pos = 0;
+    let lastAllSeqPos = 0;
+    let revealed = false;
+
+    const btnClearWrong = document.getElementById("btnClearWrong");
+    const btnScopeAll = document.getElementById("btnScopeAll");
+    const btnScopeWrong = document.getElementById("btnScopeWrong");
+    const btnSequential = document.getElementById("btnSequential");
+    const btnRandom = document.getElementById("btnRandom");
+    const wrongBadge = document.getElementById("wrongBadge");
+    const enWordEl = document.getElementById("enWord");
+    const zhBoxEl = document.getElementById("zhBox");
+    const btnPrev = document.getElementById("btnPrev");
+    const btnToggle = document.getElementById("btnToggle");
+    const btnNext = document.getElementById("btnNext");
+    const btnMark = document.getElementById("btnMark");
+
+    function getBaseList() {
+      if (scope === "all") {
+        return Array.from({ length: WORDS.length }, (_, i) => i);
+      }
+      return Array.from(wrongSet).sort((a, b) => a - b);
+    }
+
+    function rebuildDeck(avoidFirstIndex = -1) {
+      const base = getBaseList();
+      if (mode === "sequential") {
+        deck = base;
+        pos = scope === "all" && deck.length > 0 ? Math.min(lastAllSeqPos, deck.length - 1) : 0;
+      } else {
+        deck = buildShuffledOrder(base, avoidFirstIndex);
+        pos = 0;
+      }
+      revealed = false;
+    }
+
+    function getCurrentWordIndex() {
+      if (deck.length === 0) return -1;
+      return deck[pos];
+    }
+
+    function render() {
+      btnScopeAll.classList.toggle("active", scope === "all");
+      btnScopeWrong.classList.toggle("active", scope === "wrong");
+      btnScopeWrong.textContent = `错题库 (${wrongSet.size})`;
+
+      btnSequential.classList.toggle("active", mode === "sequential");
+      btnRandom.classList.toggle("active", mode === "random");
+      btnClearWrong.disabled = wrongSet.size === 0;
+
+      const idx = getCurrentWordIndex();
+      if (idx === -1) {
+        wrongBadge.hidden = true;
+        enWordEl.textContent = "错题库为空";
+        enWordEl.classList.add("empty");
+        zhBoxEl.textContent = "在「全部词汇」中点击“未掌握”即可加入错题库";
+        zhBoxEl.classList.remove("revealed");
+
+        btnPrev.disabled = true;
+        btnToggle.disabled = true;
+        btnNext.disabled = true;
+        btnMark.disabled = true;
+        btnToggle.textContent = "显示中文";
+        btnMark.textContent = "未掌握（加入错题库）";
+        btnMark.className = "btn btn-wrong";
+        return;
+      }
+
+      const [en, zh] = WORDS[idx];
+      const inWrong = wrongSet.has(idx);
+
+      enWordEl.classList.remove("empty");
+      enWordEl.textContent = en;
+      wrongBadge.hidden = !inWrong;
+
+      if (revealed) {
+        zhBoxEl.textContent = zh;
+        zhBoxEl.classList.add("revealed");
+        btnToggle.textContent = "隐藏中文";
+      } else {
+        zhBoxEl.textContent = "点击下方按钮查看中文";
+        zhBoxEl.classList.remove("revealed");
+        btnToggle.textContent = "显示中文";
+      }
+
+      btnPrev.disabled = false;
+      btnToggle.disabled = false;
+      btnNext.disabled = false;
+      btnMark.disabled = false;
+
+      if (inWrong) {
+        btnMark.textContent = "已掌握（移出错题库）";
+        btnMark.className = "btn btn-mastered";
+      } else {
+        btnMark.textContent = "未掌握（加入错题库）";
+        btnMark.className = "btn btn-wrong";
+      }
+    }
+
+    function toggleReveal() {
+      if (deck.length === 0) return;
+      revealed = !revealed;
+      render();
+    }
+
+    function nextWord() {
+      if (deck.length === 0) return;
+      revealed = false;
+      if (deck.length === 1) {
+        render();
+        return;
+      }
+      if (mode === "sequential") {
+        pos = (pos + 1) % deck.length;
+        if (scope === "all") lastAllSeqPos = pos;
+      } else {
+        if (pos < deck.length - 1) {
+          pos += 1;
+        } else {
+          const lastIdx = deck[pos];
+          deck = buildShuffledOrder(getBaseList(), lastIdx);
+          pos = 0;
+        }
+      }
+      render();
+    }
+
+    function prevWord() {
+      if (deck.length === 0) return;
+      revealed = false;
+      if (deck.length === 1) {
+        render();
+        return;
+      }
+      pos = (pos - 1 + deck.length) % deck.length;
+      if (scope === "all" && mode === "sequential") {
+        lastAllSeqPos = pos;
+      }
+      render();
+    }
+
+    function toggleWrongMark() {
+      const idx = getCurrentWordIndex();
+      if (idx === -1) return;
+
+      if (wrongSet.has(idx)) {
+        wrongSet.delete(idx);
+        saveWrongSet();
+        if (scope === "wrong") {
+          deck.splice(pos, 1);
+          if (pos >= deck.length) {
+            pos = 0;
+          }
+          revealed = false;
+        }
+      } else {
+        wrongSet.add(idx);
+        saveWrongSet();
+        revealed = true;
+      }
+      render();
+    }
+
+    function clearWrongBook() {
+      if (wrongSet.size === 0) return;
+      if (!window.confirm("确定要清空错题库吗？")) return;
+      wrongSet.clear();
+      saveWrongSet();
+      if (scope === "wrong") {
+        deck = [];
+        pos = 0;
+        revealed = false;
+      }
+      render();
+    }
+
+    function setScope(nextScope) {
+      if (nextScope === scope) return;
+      const currentIdx = getCurrentWordIndex();
+      scope = nextScope;
+      rebuildDeck(currentIdx);
+      render();
+    }
+
+    function setMode(nextMode) {
+      if (nextMode === mode) return;
+      const currentIdx = getCurrentWordIndex();
+      mode = nextMode;
+      rebuildDeck(currentIdx);
+      render();
+    }
+
+    btnClearWrong.addEventListener("click", clearWrongBook);
+    btnScopeAll.addEventListener("click", () => setScope("all"));
+    btnScopeWrong.addEventListener("click", () => setScope("wrong"));
+    btnSequential.addEventListener("click", () => setMode("sequential"));
+    btnRandom.addEventListener("click", () => setMode("random"));
+    btnToggle.addEventListener("click", toggleReveal);
+    btnNext.addEventListener("click", nextWord);
+    btnPrev.addEventListener("click", prevWord);
+    btnMark.addEventListener("click", toggleWrongMark);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.code === "Space") {
+        e.preventDefault();
+        toggleReveal();
+      } else if (e.key === "ArrowRight" || e.key === "Enter") {
+        e.preventDefault();
+        nextWord();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        prevWord();
+      } else if (e.key === "w" || e.key === "W") {
+        e.preventDefault();
+        toggleWrongMark();
+      }
+    });
+
+    rebuildDeck();
+    render();
+  </script>
+</body>
+</html>
